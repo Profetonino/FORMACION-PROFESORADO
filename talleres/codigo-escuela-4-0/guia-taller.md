@@ -57,16 +57,16 @@ La web desarrolla propuestas de aula con objetivo, preparación, pasos, producto
 | Parte | Tiempo | Programa y observación |
 |---|---:|---|
 | Reconocer y preparar el robot | 5 min | Componentes, alimentación e inicialización |
-| Movimiento y luces | 10 min | Azul preparado; A inicia un avance de 1 s a 80 con verde y luces; al terminar muestra rojo; B detiene |
-| Obstáculos | 15 min | Primero mostrar distancia con el robot parado; después avanzar y detener ante lectura 0 o menor que 30 cm |
-| Sigue líneas | 20 min | Base con recta 100 y correcciones 160/30; comparar ajustes |
+| Movimiento y luces | 10 min | A ejecuta seis segundos: recta verde 2 s, curva izquierda amarilla 1 s, curva derecha morada 1 s y recta azul 2 s; final rojo y faros apagados. B no se usa en esta secuencia |
+| Obstáculos | 15 min | Medir con el robot parado; después explorar: verde con distancia ≥20 cm; ante proximidad, parar, avisar y retroceder en curva 600 ms; volver a medir. Con 0 parar en amarillo. A inicia y B cancela en azul |
+| Sigue líneas | 20 min | Ocho combinaciones I M D con recta 80, rapida 100 y lenta 40; curvas suaves o fuertes según el patrón |
 | Cierre del bloque | 5 min | Explicar una decisión y una mejora apoyada en observaciones |
 
 Las consignas de motor no expresan cm/s. La pausa mantiene una orden anterior; no detiene el motor por sí sola. En el programa de distancia, el desplazamiento del número por la matriz también consume tiempo: no se promete una lectura exactamente cada 200 ms.
 
-En el sigue líneas se comprueba primero el sensor central M. Si M detecta negro, ambos motores avanzan. Con M en blanco se aplican las correcciones L1/R1 previstas. Ante otro patrón, se detienen los motores y se desactiva enMarcha. Hace falta pulsar A para reiniciar. La base ya incluye esa parada; no se propone añadirla como si faltara.
+En el sigue líneas, I es izquierdo cercano al centro (L1), M medio y D derecho cercano al centro (R1). Con línea negra de unos 2 cm sobre fondo claro se distinguen ocho patrones: 000 parar, 001 derecha fuerte, 010 recto, 011 derecha suave, 100 izquierda fuerte, 101 parar por ambigüedad, 110 izquierda suave y 111 recto lento. Las paradas 000 y 101 desactivan enMarcha; hay que recolocar y pulsar A. La última rama corresponde a 111, tras descartar los otros siete casos.
 
-La copia con valores 100/120/60 utiliza la misma lógica que la base. Reduce la diferencia entre ruedas; puede reducir oscilaciones, pero su resultado depende del circuito. Se compara con la base manteniendo trazado, robot y salida. El control proporcional es una ampliación posterior, no el nombre de estas dos velocidades fijas.
+Solo hay una base de seguimiento. Para reducir el cabeceo, probar lenta 40 → 55 manteniendo recta 80 y rapida 100; después valorar bajar recta si llega demasiado rápido a las curvas. Cambiar un parámetro cada vez. No se promete eliminar las oscilaciones ni elegir ramales en cruces.
 
 ## ESP32 Plus y ACECode · 65 minutos
 
@@ -97,3 +97,4 @@ La infografía se abre con ampliación y zoom. Sus cifras son ilustrativas. La p
 Cada pareja elige una actividad para su etapa y concreta: qué aprenderá el alumnado, qué material necesita, qué producto entregará y qué observación permitirá valorar el aprendizaje. Comparte una modificación del programa y explica su efecto con los datos de sus ensayos.
 
 Para revisar un programa se comprueba la correspondencia entre entrada, condición y salida; los pines; el tratamiento del dato; las unidades; las pausas; y el comportamiento en ambos casos de una decisión. Una captura debe coincidir con el archivo y con su explicación.
+
