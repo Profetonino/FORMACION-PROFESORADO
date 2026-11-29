@@ -32,7 +32,7 @@ Trabajo en parejas; en tríos, se añade el papel de registro. Una persona progr
 - Ordenador, navegador y conexión para abrir los proyectos públicos de MakeCode y descargar los archivos de Drive.
 - Micro:bit V2, cable USB de datos, expansión, servo y sensor infrarrojo del montaje P0/P6.
 - Maqueen Plus V2 montado y su alimentación. Circuito de cinta negra sobre fondo claro y obstáculo ancho para el ultrasonido.
-- ESP32 Plus y shield 9 en 1 para los primeros ejemplos. DHT11 externo y LCD 1602 con adaptador I²C para la estación; cables adecuados a las etiquetas de cada módulo.
+- ESP32 Plus y shield 9 en 1 para los primeros ejemplos. LM35 externo y LCD 1602 con adaptador I²C para el termómetro; cables adecuados a las etiquetas de cada módulo.
 - Regla o cinta métrica, marcas de salida, hojas de registro y materiales ligeros de maqueta.
 
 El archivo principal es `Taller-materiales-escuela-4.0.html`. Contiene estilos, imágenes y funciones; basta compartir ese archivo para abrir el material. Cada práctica enlaza su proyecto. MakeCode ofrece copias editables y descarga .hex; ACECode usa proyectos .sb3 descargados de Drive. Guardar un proyecto no equivale a cargarlo en la placa.
@@ -75,22 +75,23 @@ Solo hay una base de seguimiento. Para reducir el cabeceo, probar lenta 40 → 5
 | Placa, editor, archivos y primer parpadeo | 15 min | ESP32, Modo de carga, apertura y guardado de .sb3, firmware frente a programa |
 | Botón y luces | 10 min | SW1 controla el LED rojo; comparar extensión y GPIO |
 | Sensores por puerto serie | 20 min | Potenciómetro, LDR y LM35, con sus escalas y unidades |
-| Estación ambiental | 20 min | DHT11 externo y LCD 1602 I²C; lectura y ampliación con aviso |
+| Termómetro con LCD | 20 min | LM35 externo en GPIO35; estimación aproximada y presentación con un decimal |
 
 Se utiliza ACECode Online en modo de carga, con Python generado por los bloques. La extensión 9 in 1 Easy Module Shield V1 reconoce los componentes integrados. La versión por GPIO hace explícita la correspondencia entre la serigrafía y el número de pin. No se mezclan ambas versiones dentro de un mismo ejemplo.
 
 En el potenciómetro, el mapeo proporcional cambia la escala de entrada a 0–255 para el brillo. Redondear solo convierte el resultado final en entero. La LDR aporta un dato relativo, no lux; su umbral se elige a partir de observaciones. La estimación del LM35 por GPIO usa la configuración ADC que genera ese bloque y no se presenta como una medida calibrada.
 
-### Estación ambiental
+### Termómetro con LCD · LM35 externo
 
-- DHT11 externo: señal en GPIO27. Los dos bloques Humedad temperatura seleccionan ese pin.
-- LCD 1602 I²C: SDA en GPIO21, SCL en GPIO22 y dirección 0x27 en el módulo del montaje. Se respetan GND/G y VCC/V según la infografía.
-- La LCD dispone de 16 columnas y dos filas: x = 0–15 e y = 0–1. La numeración comienza en cero.
-- La práctica básica conserva el texto de las lecturas, incluidos los decimales que entregue el lector, y lo presenta con etiquetas y unidades. No redondea ni convierte a entero para mostrarlo.
-- La ampliación conserva la misma presentación. Solo aplica Convertir a entero dentro de una decisión con umbral entero positivo y comparador ≥. Con umbral 28: 27,9 no activa ALTA; 28 y 28,7 sí. La igualdad activa el aviso. Esta regla no está diseñada para umbrales decimales.
-- Convertir a entero trunca la parte decimal. El bloque Configurar tipo de datos → Número flotante no añadió una conversión en la inspección de Python; no se utiliza como solución de conversión decimal.
+- LM35 externo: señal S en GPIO35, V en 5 V y G en GND. No utiliza el bloque del LM35 del shield.
+- LCD 1602 I²C: SDA en GPIO21, SCL en GPIO22, VCC en 5 V y GND común; dirección 0x27 del módulo probado. La LCD es el único dispositivo I²C de este montaje.
+- Abrir 06-estacion-lm35-directo-lcd.sb3 en ACECode. Seleccionar ESP32, Modo de carga y Generación automática. Subir programa no es reinstalar el firmware.
+- Leer GPIO35 en lecturaADC y calcular temperatura = lecturaADC × 110 ÷ 4095 + ajuste, con ajuste = 6 antes del bucle. La corrección se suma.
+- La cuenta es una estimación nominal y el +6 °C es un ajuste local de la placa probada, basado en la diferencia observada respecto a su lectura de tensión calibrada. No procede de un termómetro externo ni garantiza exactitud en todo el rango. La referencia nominal de 1,1 V no significa que 4095 equivalga exactamente a esa tensión.
+- Presentar redondear(temperatura × 10) ÷ 10: hasta un decimal. Se conserva el valor calculado en temperatura. Las columnas son 0–15 y las filas 0–1. No se usa desplazamiento de texto; se espera un segundo entre actualizaciones.
+- Para examinar la entrada, imprimir lecturaADC por puerto serie. Esos números no son grados.
 
-La infografía se abre con ampliación y zoom. Sus cifras son ilustrativas. La propuesta de aula compara dos zonas mediante varias medidas y una recomendación razonada; temperatura y humedad por sí solas no certifican confort ni calidad del aire.
+Las capturas se amplían al pulsar. La actividad de aula compara 30 s de referencia, 30 s con una mano próxima y 30 s de recuperación, con anotaciones cada cinco segundos. Producto: programa, tabla, gráfica y conclusión. Se explican tendencia, pequeñas oscilaciones y límites del ajuste. Este montaje no mide humedad ni presión.
 
 ## Cierre y transferencia · 15 minutos
 
@@ -98,3 +99,7 @@ Cada pareja elige una actividad para su etapa y concreta: qué aprenderá el alu
 
 Para revisar un programa se comprueba la correspondencia entre entrada, condición y salida; los pines; el tratamiento del dato; las unidades; las pausas; y el comportamiento en ambos casos de una decisión. Una captura debe coincidir con el archivo y con su explicación.
 
+
+### Actualización final · 29/11/2026
+
+La práctica final queda cerrada con LM35 externo y LCD, corrección aproximada de +6 °C y presentación con un decimal. Se sustituyen los ejemplos de estación con DHT11 o BMP280 en este recorrido. Se mantienen los demás bloques del taller.
