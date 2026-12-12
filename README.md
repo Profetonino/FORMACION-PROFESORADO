@@ -29,3 +29,7 @@ Crear una carpeta en `talleres/`, incorporar su recurso principal como `index.ht
 ## Autoría y créditos
 
 Material de ProfeTonino. Los elementos de terceros conservan sus condiciones y atribuciones originales. Véase [CREDITOS.md](CREDITOS.md). No se otorga una licencia adicional de reutilización de estos materiales mediante este repositorio.
+
+## Impresión 3D y fabricación láser
+
+[Taller de Bambu Lab P1S Combo y Creality Falcon2 Pro 22 W](https://profetonino.github.io/FORMACION-PROFESORADO/talleres/fabricacion-digital/). Incluye las cuatro horas de trabajo, fotografías, guías y documentación descargable.
