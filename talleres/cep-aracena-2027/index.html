@@ -145,14 +145,32 @@ article .par .sign .zoom img{height:30vh}
 section{padding:5px 0}.par figcaption{padding:5px 0}.par p{margin:4px 0}article{padding:8px 18px}
 .rutas{margin:6px 0}.rutas>div,aside{padding:11px}
 }
+
+header{padding:5px 0}
+main{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 22px;border-radius:12px 12px 0 0;font-size:15px;line-height:1.55;text-align:right}
+main small,main h1{grid-column:1;text-align:left}
+main small{font-size:12px}main h1{grid-row:2;font-size:32px;margin:0}
+main br{display:block}
+main .firma{grid-column:2;grid-row:1/3}
+@media(max-width:850px){main{display:block;text-align:left;padding:10px 14px;font-size:13px}main h1{font-size:25px;margin:3px 0}}
+
+@media screen and (min-width:1000px) and (max-height:820px){
+.fotos .mapa .zoom img{max-height:34vh}
+.fotos+aside{margin:4px 0}
+.fotos figcaption{padding:3px 0}
+article .par .sign .zoom img{height:23vh}
+.steps{padding:3px 0}
+.steps a{padding:5px 10px}
+article h4{padding-top:5px;margin:3px 0}
+}
 </style>
 <script>
 const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const home=one('#dotacion'),grid=one('#dotacion>.grid'),head=one('header')
-head.querySelector('img').insertAdjacentHTML('afterend','<strong>Código Escuela 4.0 · CEP de Aracena</strong>')
-one('main').remove()
+
+
 one('footer').innerHTML='Juan Antonio Pérez Rodríguez · IES Murillo de Sevilla · 272117GE022 '+head.querySelector('a').outerHTML
-const topbar=one('body>nav')
+const banner=one("main"),firma=document.createElement("div");firma.className="firma";while(banner.querySelector("h1").nextSibling)firma.append(banner.querySelector("h1").nextSibling);banner.append(firma);const topbar=one('body>nav')
 topbar.querySelector('button').textContent='Imprimir / PDF'
 topbar.children[2].insertAdjacentHTML('afterend','<a href="#reto">Reto de aula</a>')
 const intro=document.createElement('div'),end=document.createElement('div')
@@ -196,6 +214,8 @@ function show(){
 history.scrollRestoration='manual'
 window.addEventListener('hashchange',show);show()
 </script>
+
+
 
 
 </html>
