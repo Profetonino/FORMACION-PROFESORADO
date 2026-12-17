@@ -110,4 +110,92 @@ figure{margin:0;min-width:0}figcaption{padding:10px 0 16px;font-size:.95em;color
 <section id="siguientes"><small>Próximas sesiones · En preparación</small><div class="grid"><div><h3>02 · Computación física y robótica</h3>micro:bit V2 y Maqueen Plus V2 · 3 h 30 min</div><div><h3>03 · Inteligencia artificial e IoT</h3>Echidna Black V2 y ESP32 ACEBOTT · 3 h 30 min</div></div></section>
 <footer>Juan Antonio Pérez Rodríguez · CEP de Aracena<a href="#">Volver arriba ↑</a></footer>
 <dialog id="visor" aria-label="Componentes del equipo"><button onclick="this.parentElement.close()">Cerrar ×</button><div></div></dialog>
-<script>function ampliar(b){const d=document.getElementById('visor'),f=b.parentElement.cloneNode(true),q=f.querySelector('button');q.removeAttribute('onclick');q.disabled=true;d.querySelector('div').replaceChildren(f);d.showModal()}</script></html>
+<script>function ampliar(b){const d=document.getElementById('visor'),f=b.parentElement.cloneNode(true),q=f.querySelector('button');q.removeAttribute('onclick');q.disabled=true;d.querySelector('div').replaceChildren(f);d.showModal()}</script><style>
+body{max-width:1480px;padding:0 3%;font:16px/1.45 system-ui}
+header{padding:9px 0;gap:12px;font-size:14px}header img{width:112px}header strong{margin-right:auto;font-size:19px}
+nav,.steps{display:flex;flex-wrap:wrap;gap:5px;padding:7px 0;align-items:center}
+nav a,.steps a,nav button{padding:7px 12px;text-decoration:none;border:none;background:transparent;border-radius:6px;font-weight:600;cursor:pointer}
+nav a:hover,.steps a:hover{background:#dcece3;color:#064d37}
+nav a[aria-current],.steps a[aria-current]{background:#075337;color:white}
+body>nav{border-block:1px solid #bfd4ca;background:#eff6f0;padding-inline:6px}
+nav button{margin-left:auto;font-size:14px}
+section{padding:12px 0;border:0}article{padding:12px 20px;min-width:0}
+article small{float:right;padding-top:5px;font-size:12px}
+h2,h3,article h3{margin:4px 0;font-size:21px}h4{margin:5px 0;padding-top:10px;font-size:19px}
+p,li{margin:7px 0;text-align:left}aside{margin:10px 0;padding:12px}
+.steps{font-size:15px;clear:both}.steps a{background:#eef4f1}
+.par,.rutas{margin:10px 0}article .sign{margin:0 auto}
+article .par .sign .zoom img{height:min(36vh,340px);width:100%;object-fit:contain}
+article .par .sign .zoom{width:100%}
+.fotos .mapa .zoom img{max-height:40vh}
+footer{padding:4px 0;font-size:13px;border-top:1px solid #c9ded1}
+@media screen{.off{display:none!important}}
+@media(max-width:720px){header strong{font-size:15px}header img{width:80px}header a{display:none}nav a,.steps a,nav button{font-size:14px;padding:6px}article{padding:9px}article small{float:none}body{font-size:15px}.par>*{min-width:0}}
+@media print{.steps,nav{display:none!important}article{break-inside:auto}.par,figure{break-inside:avoid}}
+
+@media screen and (min-width:1000px){
+.fotos .mapa{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:12px}
+.mapa li{margin:6px 0;line-height:1.35;font-size:15px}
+.mapa ol{margin:6px 0}
+.detalle .mapa{grid-template-columns:38% 1fr}
+.detalle .mapa .zoom img{max-height:37vh}
+.fotos+aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fotos+aside br{display:none}
+article .par .sign .zoom img{height:30vh}
+section{padding:5px 0}.par figcaption{padding:5px 0}.par p{margin:4px 0}article{padding:8px 18px}
+.rutas{margin:6px 0}.rutas>div,aside{padding:11px}
+}
+</style>
+<script>
+const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const home=one('#dotacion'),grid=one('#dotacion>.grid'),head=one('header')
+head.querySelector('img').insertAdjacentHTML('afterend','<strong>Código Escuela 4.0 · CEP de Aracena</strong>')
+one('main').remove()
+one('footer').innerHTML='Juan Antonio Pérez Rodríguez · IES Murillo de Sevilla · 272117GE022 '+head.querySelector('a').outerHTML
+const topbar=one('body>nav')
+topbar.querySelector('button').textContent='Imprimir / PDF'
+topbar.children[2].insertAdjacentHTML('afterend','<a href="#reto">Reto de aula</a>')
+const intro=document.createElement('div'),end=document.createElement('div')
+while(home.firstChild!==grid)intro.append(home.firstChild)
+while(grid.nextSibling)end.append(grid.nextSibling)
+grid.before(intro);grid.after(end)
+const note=intro.querySelector("aside");note.innerHTML=note.innerHTML.split("<br><br>").map(t=>"<div>"+t+"</div>").join("");const pages={dotacion:intro,reto:end,siguientes:one('#siguientes')}
+function menu(names,ids){
+ const n=document.createElement('nav');n.className='steps';n.setAttribute('aria-label',names.join(', '))
+ names.forEach((v,i)=>n.insertAdjacentHTML('beforeend','<a href="#'+ids[i]+'">'+v+'</a>'))
+ return n
+}
+one('.atajos')?.remove()
+for(const [id,names,keys] of [
+ ['impresion',['1 Equipo','2 Encendido','3 Conexión','4 Filamentos','5 Llavero','6 Bambu Studio','7 Laminado'],['impresion','encendido','conexion','material','llavero','bambu-studio','laminado']],
+ ['laser',['1 Equipo','2 Configuración','3 Llavero','4 Recursos'],['laser','falcon','madera','recursos']]]){
+ const a=one('#'+id),hs=[...a.querySelectorAll('h4')],n=menu(names,keys)
+ a.querySelector('h3').after(n)
+ let box
+ for(const el of [...a.children].slice(3)){
+ if(!box||hs.indexOf(el)>0){box=document.createElement('div');a.append(box);pages[keys[Math.max(0,hs.indexOf(el))]]=box}
+ box.append(el)
+ }
+}
+const pairs=all('.par'),ids=['llavero','base','texto','orificio','descarga']
+pairs[0].before(pairs[0].firstElementChild);pairs[0].prepend(pairs[0].nextElementSibling);pairs[0].before(menu(['Inicio','Base y grosor','Texto y color','Orificio y vista 3D','Descarga 3MF'],ids))
+ids.forEach(k=>pages[k]=pages.llavero)
+function show(){
+ const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'dotacion',page=pages[key],a=page.closest('article')
+ for(const el of [...Object.values(pages),...all('article'),grid,home,...pairs]){
+ const active=el===page||el.contains(page)||el===pairs[ids.indexOf(key)]
+ el.classList.toggle('off',!active)
+ }
+ for(const link of all('nav a')){
+ const target=link.hash.slice(1)
+ const current=link.closest('nav')===topbar?(a?.id||key):link.closest('nav').parentElement===pages.llavero?key:ids.includes(key)?'llavero':key
+ if(target===current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')
+ }
+ window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))
+}
+history.scrollRestoration='manual'
+window.addEventListener('hashchange',show);show()
+</script>
+
+
+</html>
