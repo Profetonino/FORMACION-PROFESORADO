@@ -62,8 +62,8 @@ article #llavero{display:flex;align-items:center;justify-content:space-between;g
 <aside><strong>En el taller</strong> · Las dos máquinas estarán preparadas. Repasaremos la secuencia sin desvincularlas ni repetir la calibración de fábrica.</aside>
 <h4 id="conexion">3 · Conectar la impresora al ordenador · 15 min</h4>
 <aside class="red"><b>Antes de empezar · Alta en Andared_IoT</b><br>La P1S no admite el inicio de sesión de Andared_Corporativa. Facilita a la <b>coordinación TDE</b> la dirección <b>MAC wifi de cada impresora</b> para que la registre en Andared_IoT. Confirma el alta y los datos de conexión de la red de 2,4 GHz.</aside>
-<div class="rutas"><div><h5>Con la nube · Una sola cuenta de Bambu Lab</h5><ol><li><b>Primero, Bambu Handy en el móvil.</b> Si el centro aún no tiene cuenta, regístrate en Bambu Lab con el correo acordado. Si ya existe, inicia sesión con ella.</li><li>En <b>Dispositivos → +</b>, escanea el QR de la P1S. Permite el uso de cámara y Bluetooth. Selecciona <b>Andared_IoT</b> y completa la vinculación.</li><li><b>Después, Bambu Studio en el ordenador.</b> Inicia sesión con la <b>misma cuenta</b>. En Dispositivo, selecciona la P1S y comprueba su estado.</li></ol><a href="https://wiki.bambulab.com/en/p1/manual/bind-handy-studio">Vinculación con Handy y Studio</a></div>
-<div><h5>Alternativa · Solo en la red local</h5><ol><li>Para conectar la P1S sin cuenta, consulta la <a href="https://wiki.bambulab.com/en/p1/manual/p1-sd-card-network-configuration-guide">configuración wifi por microSD</a>.</li><li>En la impresora, abre <b>Ajustes → WLAN</b> y activa <b>LAN Only Mode</b>. Se desactiva el acceso por la nube.</li><li>Localiza la IP y el código de acceso. No proyectes el código.</li><li>En Bambu Studio, abre <b>Dispositivo</b> desde la misma red. Selecciona la P1S local e introduce el código.</li></ol><a href="https://wiki.bambulab.com/en/knowledge-sharing/enable-lan-mode">Guía del modo LAN</a></div></div>
+<div class="rutas"><div><h5>Con la nube · Una sola cuenta de Bambu Lab</h5><ol><li><b>Primero, Bambu Handy en el móvil.</b> Si el centro aún no tiene cuenta, regístrate en Bambu Lab con el correo acordado. Si ya existe, inicia sesión con ella.</li><li>En <b>Dispositivos → +</b>, escanea el QR de la P1S. Permite el uso de cámara y Bluetooth. Selecciona <b>Andared_IoT</b> y completa la vinculación.</li><li><b>Después, Bambu Studio en el ordenador.</b> Inicia sesión con la <b>misma cuenta</b>. En Dispositivo, selecciona la P1S y comprueba su estado.</li></ol><a class="pdf-es" data-wiki="https://wiki.bambulab.com/en/p1/manual/bind-handy-studio" href="guias/handy.pdf">Vinculación con Handy y Studio · PDF en español</a></div>
+<div><h5>Alternativa · Solo en la red local</h5><ol><li>Para conectar la P1S sin cuenta, consulta la <a class="pdf-es" data-wiki="https://wiki.bambulab.com/en/p1/manual/p1-sd-card-network-configuration-guide" href="guias/microsd.pdf">configuración wifi por microSD · PDF en español</a>.</li><li>En la impresora, abre <b>Ajustes → WLAN</b> y activa <b>LAN Only Mode</b>. Se desactiva el acceso por la nube.</li><li>Localiza la IP y el código de acceso. No proyectes el código.</li><li>En Bambu Studio, abre <b>Dispositivo</b> desde la misma red. Selecciona la P1S local e introduce el código.</li></ol><a class="pdf-es" data-wiki="https://wiki.bambulab.com/en/knowledge-sharing/enable-lan-mode" href="guias/lan.pdf">Guía del modo LAN · PDF en español</a></div></div>
 <aside><b>¿No aparece la P1S?</b> Comprueba que tiene IP. En modo LAN, pide a coordinación TDE que confirme si la red permite la comunicación entre el ordenador y la impresora. Puedes laminar sin conexión.</aside>
 <h4 id="material">4 · Elegir el filamento y cargar el AMS · 10 min</h4>
 <div class="filpanel"><table class="fil"><thead><tr><th>Material</th><th>Ventajas y usos</th><th>Inconvenientes y precauciones</th><th>Pegamento¹</th></tr></thead><tbody><tr><th scope="row">PLA</th><td>Fácil de imprimir y con buen detalle. Llaveros y maquetas.</td><td>Se ablanda con el calor y puede partirse al doblarlo. Evita piezas para coches al sol. Si se levantan esquinas, limpia la placa.</td><td><strong>No</strong></td></tr><tr><th scope="row">PETG</th><td>Tenaz y resistente a la humedad. Soportes y recipientes.</td><td>Puede dejar hilos y pegarse demasiado. Si chisporrotea, comprueba la humedad y seca según la ficha. Deja enfriar antes de retirar.</td><td><strong>No</strong></td></tr><tr><th scope="row">TPU flexible</th><td>Elástico y amortiguador. Patas y protectores.</td><td>Se dobla en el alimentador y puede atascarse. Usa bobina externa para TPU convencional, perfil lento y filamento seco. Puede adherirse en exceso.</td><td><strong>Sí</strong></td></tr></tbody></table><p>¹ <a href="https://bambu-lab-global.myshopify.com/products/bambu-textured-pei-plate" target="_blank" rel="noopener">PEI texturizada de Bambu Lab</a> · Si cambias de placa o de formulación, revisa ambas fichas. <a href="https://cdn1.bambulab.com/filament/filament-guide/250123/filament-guide-en.pdf">Guía de filamentos (PDF)</a></p><aside><b>Para el taller, PLA en dos colores.</b> Ventila también al imprimir PLA. Con TPU convencional evita el AMS original. Solo usa en él referencias expresamente compatibles.</aside></div>
@@ -239,4 +239,29 @@ window.addEventListener('hashchange',show);show()
 
 
 
-</html>
+<dialog id="guiaes" aria-label="Guía de conexión en español">
+<form method="dialog"><strong></strong><button type="button" class="escala">Ampliar</button><a download>Descargar PDF</a><a target="_blank" rel="noopener">Wiki en inglés ↗</a><button>Cerrar ×</button></form>
+<div><img alt=""></div></dialog>
+<style>
+#guiaes{width:96vw;max-width:1250px;max-height:96vh;padding:8px}
+#guiaes form{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;padding:4px 6px}
+#guiaes form strong{margin-right:auto}#guiaes form button{margin:0;padding:5px 10px}
+#guiaes div{overflow:auto;max-height:calc(96vh - 68px)}
+#guiaes img{width:100%;height:auto;max-width:none;max-height:calc(96vh - 70px);object-fit:contain}
+#guiaes img.grande{width:max(145%,1100px);max-height:none}
+@media(max-width:720px){#guiaes form strong{display:none}#guiaes form{gap:7px}#guiaes div{max-height:70vh}}
+@media print{#guiaes{display:none}}
+</style>
+<script>
+const dlg=one('#guiaes'),fig=dlg.querySelector('img'),zoomPdf=dlg.querySelector('.escala')
+zoomPdf.onclick=()=>{zoomPdf.textContent=fig.classList.toggle('grande')?'Ajustar':'Ampliar'}
+for(const a of all('.pdf-es'))a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return
+ e.preventDefault()
+ dlg.querySelector('strong').textContent=a.textContent
+ dlg.querySelector('a[download]').href=a.href
+ dlg.querySelector('a[target]').href=a.dataset.wiki
+ fig.className='';zoomPdf.textContent='Ampliar';fig.alt=a.textContent;fig.src=a.href.replace('.pdf','.png')
+ dlg.showModal();fig.parentElement.scrollTo(0,0)
+}
+</script></html>
