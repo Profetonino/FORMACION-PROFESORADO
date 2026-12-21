@@ -240,12 +240,12 @@ window.addEventListener('hashchange',show);show()
 
 
 <dialog id="guiaes" aria-label="Guía de conexión en español">
-<form method="dialog"><strong></strong><button type="button" class="escala">Ampliar</button><a download>Descargar PDF</a><a target="_blank" rel="noopener">Wiki en inglés ↗</a><button>Cerrar ×</button></form>
+<form method="dialog"><strong></strong><button type="button" id="prevPdf">‹ Anterior</button><span aria-live="polite" id="numPdf"></span><button type="button" id="nextPdf">Siguiente ›</button><button type="button" class="escala">Ampliar</button><a download>Descargar PDF</a><a target="_blank" rel="noopener">Wiki en inglés ↗</a><button>Cerrar ×</button></form>
 <div><img alt=""></div></dialog>
 <style>
 #guiaes{width:96vw;max-width:1250px;max-height:96vh;padding:8px}
 #guiaes form{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;padding:4px 6px}
-#guiaes form strong{margin-right:auto}#guiaes form button{margin:0;padding:5px 10px}
+#guiaes button:disabled{opacity:.42;cursor:default}#guiaes form strong{margin-right:auto}@media(max-width:1100px){#guiaes form strong{display:none}}#guiaes form{justify-content:center}#guiaes #nextPdf{background:#075337;color:white}#guiaes form button{margin:0;padding:5px 10px}
 #guiaes div{overflow:auto;max-height:calc(96vh - 68px)}
 #guiaes img{width:100%;height:auto;max-width:none;max-height:calc(96vh - 70px);object-fit:contain}
 #guiaes img.grande{width:max(145%,1100px);max-height:none}
@@ -255,13 +255,28 @@ window.addEventListener('hashchange',show);show()
 <script>
 const dlg=one('#guiaes'),fig=dlg.querySelector('img'),zoomPdf=dlg.querySelector('.escala')
 zoomPdf.onclick=()=>{zoomPdf.textContent=fig.classList.toggle('grande')?'Ajustar':'Ampliar'}
+let pdfPage=1,pdfMax,pdfBase
+const prevPdfBtn=one('#prevPdf'),nextPdfBtn=one('#nextPdf')
+function pagePdf(p){
+ if(p<1||p>pdfMax)return
+ pdfPage=p
+ fig.className='';zoomPdf.textContent='Ampliar'
+ fig.src=pdfBase+(p===1?'':'-'+p)+'.png'
+ fig.alt=dlg.querySelector('strong').textContent+' · página '+p
+ one('#numPdf').textContent=p+' / '+pdfMax
+ prevPdfBtn.disabled=p===1;nextPdfBtn.disabled=p===pdfMax
+ fig.parentElement.scrollTo(0,0)
+}
+prevPdfBtn.onclick=()=>pagePdf(pdfPage-1)
+nextPdfBtn.onclick=()=>pagePdf(pdfPage+1)
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pagePdf(pdfPage+1);if(e.key==='ArrowLeft')pagePdf(pdfPage-1)})
 for(const a of all('.pdf-es'))a.onclick=e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey)return
  e.preventDefault()
  dlg.querySelector('strong').textContent=a.textContent
  dlg.querySelector('a[download]').href=a.href
  dlg.querySelector('a[target]').href=a.dataset.wiki
- fig.className='';zoomPdf.textContent='Ampliar';fig.alt=a.textContent;fig.src=a.href.replace('.pdf','.png')
+ pdfBase=a.href.slice(0,-4);pdfMax=pdfBase.endsWith('microsd')?3:4;pagePdf(1)
  dlg.showModal();fig.parentElement.scrollTo(0,0)
 }
 </script></html>
