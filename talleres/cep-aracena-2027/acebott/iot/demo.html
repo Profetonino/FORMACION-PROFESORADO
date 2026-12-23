@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima y luz · ESP32</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f1;color:#123933;font:1rem system-ui,sans-serif}
+main{width:min(94%,650px);margin:7vh auto;padding:12px}
+header,section,label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{flex-wrap:wrap;font-size:.88rem}h1{font-size:clamp(2rem,7vw,3rem);letter-spacing:-.05em;margin:24px 0}
+article{background:white;border-radius:20px;padding:clamp(14px,4vw,27px);flex:1}
+article strong{display:block;font-size:clamp(1.7rem,6vw,3rem);margin-top:12px}
+article:first-child{border-top:5px solid #e79947}article+article{border-top:5px solid #4295bb}
+aside{background:#113e38;color:white;padding:26px;border-radius:20px;margin-top:16px}
+input{width:100%;margin:24px 0 12px;accent-color:#88e6bd;cursor:pointer}
+output{font-size:1.55rem;font-weight:650}i{display:inline-block;width:17px;height:17px;border-radius:50%;background:#ff493f;margin-right:10px;vertical-align:middle}
+small{color:#bbdcd3}footer{margin-top:18px;font-size:.9rem}button{border:1px solid #a7ccc2;border-radius:9px;background:transparent;color:white;padding:9px 14px;cursor:pointer}
+main{margin:0 auto;padding:10px}h1{font-size:27px;margin:6px 0}article{padding:10px}article strong{font-size:24px;margin-top:3px}aside{padding:10px 16px;margin-top:8px}input{margin:8px 0}footer{margin-top:7px;font-size:13px}button{padding:5px 10px}section{gap:6px}body{font-size:15px}header{gap:4px}*{box-sizing:border-box}</style>
+<main>
+<header><b>ESP32 · Shield 9 en 1</b><span id="estado" role="status">Conectando…</span></header>
+<h1>Clima y luz</h1>
+<section><article>Temperatura<strong id="temp">— °C</strong></article><article>Humedad<strong id="hum">— %</strong></article></section>
+<aside><label for="nivel"><span><i id="led"></i>LED rojo</span><output id="valor">0 %</output></label>
+<input id="nivel" type="range" min="0" max="100" value="0" disabled>
+<section><small id="pwm">GPIO19 · PWM</small><button id="apagar" disabled>Apagar</button></section></aside>
+<footer id="info"></footer></main>
+<script>
+const el = id => document.getElementById(id);
+const demo = true;
+const barra = el("nivel");
+let ocupado = false, pendiente = null, ajustando = false;
+function mostrar(n) {
+  barra.value = n;
+  el("valor").textContent = n + " %";
+  el("led").style.opacity = 0.13 + n / 115;
+  el("led").style.boxShadow = "0 0 " + n / 4 + "px #ff5544";
+}
+async function actualizar() {
+  if (ocupado) return;
+  ocupado = true;
+  const cambio = pendiente;
+  pendiente = null;
+  try {
+    let datos;
+    if (demo) {
+      datos = {t:23, h:54, led:Number(barra.value)};
+    } else {
+      const respuesta = await fetch(cambio === null ? "/datos" : "/led?v=" + cambio,
+        {method:cambio === null ? "GET" : "POST", cache:"no-store", signal:AbortSignal.timeout(4500)});
+      if (!respuesta.ok) throw Error();
+      datos = await respuesta.json();
+    }
+    el("temp").textContent = (datos.t ?? "—") + " °C";
+    el("hum").textContent = (datos.h ?? "—") + " %";
+    el("estado").textContent = demo ? "Simulación local" : "ESP32 conectada";
+    el("info").textContent = demo ? "Datos de ejemplo. El deslizador simula el LED en pantalla." :
+      datos.t === null ? "DHT11 sin lectura. Reintentando…" : "DHT11 · Última consulta " + new Date().toLocaleTimeString();
+    if (!ajustando && pendiente === null) mostrar(datos.led);
+    el("pwm").textContent = "GPIO19 · PWM " + Math.floor(datos.led * 1023 / 100) + " / 1023";
+    barra.disabled = el("apagar").disabled = false;
+  } catch {
+    el("estado").textContent = "Sin conexión";
+    el("info").textContent = "Comprueba la red de la placa. Reintentando…";
+    el("temp").textContent = "— °C";
+    el("hum").textContent = "— %";
+    el("pwm").textContent = "Brillo sin confirmar";
+  } finally {
+    ocupado = false;
+    if (pendiente !== null) actualizar();
+  }
+}
+barra.oninput = () => { ajustando = true; mostrar(Number(barra.value)); };
+function enviar(n) {
+  ajustando = false;
+  mostrar(n);
+  pendiente = n;
+  actualizar();
+}
+barra.onchange = () => enviar(Number(barra.value));
+el("apagar").onclick = () => enviar(0);
+mostrar(0);
+actualizar();
+setInterval(actualizar, 3000);
+</script></html>

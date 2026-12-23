@@ -1,0 +1,17 @@
+{
+  "type": "text",
+  "data": {
+    "Enciende": [
+      "Enciende la lámpara.",
+      "Necesito más luz.",
+      "Está muy oscuro.",
+      "Quiero leer."
+    ],
+    "Apaga": [
+      "Apaga la lámpara.",
+      "Ya hay suficiente luz.",
+      "Me molesta el brillo.",
+      "Quiero dormir."
+    ]
+  }
+}
